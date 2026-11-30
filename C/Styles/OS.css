@@ -392,7 +392,7 @@ input[type="text"]:focus{
     box-shadow: none;
 }
 
-.desktop_button:hover p, .desktop_button:hover .appicon{
+.desktop_button:hover p, .desktop_button:hover img{
     background: var(--selection-color);
 }
 
@@ -405,7 +405,7 @@ input[type="text"]:focus{
     margin: 0;
 }
 
-.appicon{
+.desktop_button > img{
     width: 40px;
 }
 

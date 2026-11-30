@@ -9,115 +9,60 @@
 */
 
 let projectcommands = {
-    "--list": function() {
-        return `
-prividenie
-dungeon 
-portfolio 
-olddays_newways 
-ev
-`;
-    },
     "--help": function() {
         return `
 Commands of Projects:
     --list        
     --open (project)`;
     },
-    // OPEN
-    "--open": function(){
-        return "Project not found"
-    },
-    "--open dungeon": function(){
-        return `
-- Name:         Dungeon
-- RepoLink:     <a href="https://github.com/TrestoXD/dungeon">LINK</a>
-- RepoName:     dungeon
-
-- Lenguaje:     [Java]
-- Description:  A Java 3D Game Engine made from Scratch 
-                without LWJGL 
-        `
-    },
-    "--open portfolio": function(){
-        return `
-- Name:         Portfolio
-- RepoLink:     <a href="https://github.com/TrestoXD/TrestoXD_Neocities">LINK</a>
-- RepoName:     TrestoXD_Neocities
-- State:        Active
-
-- Lenguaje:     [Java Script]
-- Description:  This Portfolio, pretty cool uh?
-        `
-    },
-    "--open olddays_newways": function(){
-        return`
-- Name:         Old Days New Ways
-- RepoLink:     <a href="https://github.com/TrestoXD/OldDays_NewWays">LINK</a>
-- RepoName:     OldDays_NewWays
-- State:        Active
-
-- Lenguaje:     [Minecraft Datapack]
-- Description:  This is a Minecraft Datapack that aims to 
-                balance the gameplay for Casual and 
-                "Golden Age" Players  
-- Wiki:         <a href="https://trestoxd.neocities.org/C/wiki/OldDays_NewWays/wiki-olddays-newways"> LINK </a>
-`
-    },
-    "--open ev": function(){
-        return `
-- Name:         E.V.
-- RepoLink:     <a href="https://github.com/TrestoXD/E.V.">LINK</a>
-- RepoName:     E.V.
-- State:        Abandonated
-
-- Lenguaje:     [RUST]
-- Description:  E.V. o Essential Virtual-assistant es un 
-                asistente de control multimedia en RUST
-`
-    },
-    "--open prividenie": function(){
-        return `
-- Name:         Prividenie
-- State:        Active
-
-- Lenguaje:     [C#]
-- Description:  Prividenie is a horror game developed in 
-                Unity.
-`
-    },
 };
 
+
 async function readprojects() {
-    try{
+    try {
         const respuesta = await fetch("registry/projects.json");
-        if(!respuesta.ok) throw new Error("JSON NO DISPONIBLE");
+        if (!respuesta.ok) throw new Error("JSON NO DISPONIBLE");
+
         const projects = await respuesta.json();
-        for (const item of projects.project){
-            let textcontent = 
-            `
+        let projectNames = [];
+
+        for (const item of projects.project) {
+            const keyName = item.name.toLowerCase();
+            projectNames.push(keyName);
+
+            let textcontent =
+                `
 - Name:         ${item.name}
-- RepoLink:     ${item.repo}
-- RepoName:     ${item.repolink}
+- RepoLink:     <a href="${item.repolink}">LINK</a> 
+- RepoName:     ${item.repo}
 - State:        ${item.state}
 
-- Lenguaje:     ${item.lenguaje}
+- Lenguaje:     [${item.lenguaje}]
 - Descripción:  ${item.description}
             `
             //console.log(textcontent, command);
-            projectcommands[`--${item.name}`] = function skibidy (){return textcontent.toString };
+            projectcommands[`--${keyName}`] = function () {
+                return textcontent
+            };
+            projectcommands[`--open ${keyName}`] = function () {
+                return textcontent;
+            };
+
+            projectcommands["--list"] = function () {
+                return `\n${projectNames.join("\n")}\n`;
+            }
         }
-    }   catch(error){
+    } catch (error) {
         console.error(error);
-    } 
+    }
 }
 
+readprojects();
 
-
-function ProjectsExe(){
+function ProjectsExe() {
     readprojects();
     console.log(projectcommands);
-    cmdexe("Github Projects", "", projectcommands, 
+    cmdexe("Github Projects", "", projectcommands,
         `
 =======================================
 ▄──▄ ▄──▄ ▄──▄    ▄ ▄──▄ ▄──▄ ▄──▄ ▄──▄ 
@@ -126,6 +71,6 @@ function ProjectsExe(){
 ▀    ▀  ▀ ▀──▀ ▀──▀ ▀──▀ ▀──▀    ▀ ▀──▀ 
 =======================================
 If you need help use the "--help" command
-        `);  
-    console.log(projectcommands);
+        `);
+    //console.log(projectcommands);
 }

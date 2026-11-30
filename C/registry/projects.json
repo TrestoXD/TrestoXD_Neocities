@@ -1,16 +1,46 @@
 {
     "project": [
         {
-            "name": "help",
-            "state": "eee",
-            "repo": "e",
-            "repolink": "none",
-            "lenguaje": "rust",
-            "description": "ee e e eeeee e e eeeeeee eee e e e eeee ee"
+            "name": "open Dungeon",
+            "state": "Dormant",
+            "repo": "Dungeon",
+            "repolink": "https://github.com/TrestoXD/dungeon",
+            "lenguaje": "Java",
+            "description": "A Java 3D Game Engine made from Scratch without LWJGL"
         },
         {
-            "name": "open bird",
-            "state": null
+            "name": "open Prividenie",
+            "state": "Active",
+            "repo": "Prividenie",
+            "repolink": null,
+            "lenguaje": "C#",
+            "description": "Prividenie is a horror game developed in Unity"
+        },
+        {
+            "name": "open ev",
+            "state": "Dormant",
+            "repo": "E.V.",
+            "repolink": "https://github.com/TrestoXD/EV",
+            "lenguaje": "Rust",
+            "description": "E.V. o Essential Virtual-assistant es un asistente de control multimedia en RUST"
+        },
+        {
+            "name":"open OldDays_NewWays",
+            "state": "Dormant",
+            "repo": "Old Days new ways",
+            "repolink": "https://github.com/TrestoXD/OldDays_NewWays",
+            "lenguaje": "Minecraft Datapack",
+            "description": "This is a Minecraft Datapack that aims to balance the gameplay for Casual and Golden Age Players"
+        },
+        {
+            "name": "open portfolio",
+            "state": "Active",
+            "repo": "Portfolio",
+            "repolink": "https://github.com/TrestoXD/TrestoXD_Neocities",
+            "lenguaje": "JavaScript",
+            "description": "This Portfolio, pretty cool uh?"
         }
+        
+
     ]
 }

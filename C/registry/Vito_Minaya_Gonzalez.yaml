@@ -1,0 +1,68 @@
+cv:
+  name: Vito Minaya González
+  location: Barcelona, 08009, España
+  email: vitominayagonzalez@gmail.com
+  phone: "+34 621 26 37 63"
+  website: https://trestoxd.neocities.org/
+  photo: foto.jpg
+  social_networks:
+    - network: GitHub
+      username: TrestoXD
+
+  sections:
+    resumen:
+      - Desarrollador de Software Junior en formación (1.º de DAM) con titulación en Sistemas Microinformáticos y Redes (SMR) y experiencia práctica creando proyectos desde cero en Rust, Java, C, C++, C#, Python y JavaScript. Enfocado en arquitectura limpia y optimización de rendimiento, con alta autonomía, resiliencia bajo presión y capacidad resolutiva.
+
+    proyectos:
+      - name: Dungeon — Motor Gráfico 3D y Dungeon Crawler (Rust)
+        summary: Motor 3D y videojuego desarrollado desde cero sin motores comerciales, migrado desde un prototipo en Java hacia Rust para optimizar rendimiento y gestión de memoria.
+        highlights:
+          - Pipeline de renderizado por software y gestión de ventanas con winit y softbuffer.
+          - Interfaz de diagnóstico en terminal (TUI) con ratatui y crossterm, serialización con serde/toml y trazabilidad de errores con color-eyre.
+          - Código abierto (GPL v3) en github.com/TrestoXD/dungeon.
+
+      - name: Portfolio Interactivo "Web 95"
+        summary: Aplicación web interactiva que recrea el escritorio de Windows 95 para exponer proyectos de software (trestoxd.neocities.org).
+        highlights:
+          - Gestor de ventanas, barra de tareas, aplicaciones integradas (bloc de notas, panel de configuración y explorador) y consola de comandos.
+          - Código fuente (MIT) en github.com/TrestoXD/TrestoXD_Neocities.
+
+      - name: E.V. (Essential Virtual-assistant)
+        summary: Utilidad de escritorio en Rust para el control y automatización multimedia a nivel de sistema (github.com/TrestoXD/E.V.).
+        highlights:
+          - Integración con APIs del sistema en Rust priorizando bajo consumo de recursos y respuesta inmediata.
+
+    educación:
+      - institution: Centro de Estudios Monlau
+        area: Desarrollo de Aplicaciones Multiplataforma (DAM)
+        degree: CFGS
+        start_date: 2026-09
+        end_date: present
+
+      - institution: Centro de Estudios Monlau
+        area: Sistemas Microinformáticos y Redes (SMR)
+        degree: CFGM
+        start_date: 2024-09
+        end_date: 2026-06
+
+    habilidades:
+      - label: Lenguajes
+        details: Rust, Java, C, C++, C#, Python, JavaScript
+      - label: Desarrollo y herramientas
+        details: Git, GitHub, Visual Studio, VS Code, Cargo, Unity
+      - label: Sistemas y redes
+        details: Administración de sistemas Linux y Windows, redes y virtualización (VirtualBox, VMware)
+      - label: Soft skills
+        details: Resolución ágil de incidencias, resiliencia bajo presión, autonomía técnica, responsabilidad, adaptabilidad y trabajo en equipo
+
+design:
+  theme: engineeringclassic
+  page:
+    size: a4
+    top_margin: 1.1cm
+    bottom_margin: 1.1cm
+    left_margin: 1.4cm
+    right_margin: 1.4cm
+
+locale:
+  language: spanish

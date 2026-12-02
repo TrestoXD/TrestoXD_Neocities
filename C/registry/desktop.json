@@ -1,9 +1,11 @@
 {
-    "Icons": [
+    "Files": [
         {
+            "type": "dir",
             "name": "Recycle Bin",
             "icon": "./Styles/AppIcons/Recycle Bin with paper.ico",
-            "executable": "RecyclebinExe()",
+            "executable": "RecyclebinExe",
+            "args": "",
             "pos": [1,1]
         },
         {

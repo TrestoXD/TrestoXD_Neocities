@@ -10,8 +10,7 @@ let activeMoveHandler = null;
 let lastwindowtitle = null;
 let lastwindowpid = '00001';
 
-
-
+// Construccion de explorador menu y tal
 class explorer{
     constructor(title = "Hello World" ,pid = "00001" ,description = "This is a process without description", width = "450", height = "300", image = "./Styles/devices/windows-logo.ico", once = false, maximizable = true, minimizable = true, closable=true, ontop = false, isdialog = false, movable = true, buttonontaskbar = true, resizable = null, content = "Hello World! this is text here!"){
         this.title = title
@@ -258,6 +257,77 @@ class topbar{
         `;
     }
 }
+
+/// Construye otras coass
+// CONTENDORES Y LAYOUR
+function BuildColumn(...childs){
+    return `<section class="Column">${childs.join('')}</section>`;
+}
+function BuildRow(...childs){
+    return `<section class="Row">${childs.join('')}</section>`;
+}
+function BuildPanel(...children) {
+    return `<div class="WInterior">${children.join('')}</div>`;
+}
+function BuildGroupBox(title, ...children) {
+    return `
+        <fieldset class="WGroupBox">
+            <legend>${title}</legend>
+            ${children.join('')}
+        </fieldset>
+    `;
+}
+
+// CONTROLES BASICOS
+function BuildLabel(text, id = ''){
+    return `<label ${id ? `id ="${id}"`: ''} class"Label">${text}</label>`
+}
+function BuildButton(text, onclick = '', id = '', disabled = false) {
+    return `<button ${id ? `id="${id}"` : ''} class="Button" onclick="${onclick}" ${disabled ? 'disabled' : ''}>${text}</button>`;
+}
+function BuildTextBox(id = '', placeholder = '', value = '', readonly = false) {
+    return `<input type="text" ${id ? `id="${id}"` : ''} placeholder="${placeholder}" value="${value}" ${readonly ? 'readonly' : ''}>`;
+}
+function BuildCheckBox(text, id = '', checked = false, onchange = '') {
+    return `
+        <div class="Row">
+            <label class="input">
+                <input type="checkbox" ${id ? `id="${id}"` : ''} ${checked ? 'checked' : ''} ${onchange ? `onchange="${onchange}"` : ''}>
+                <span class="Checkmark">✔</span>
+            </label>
+            <span>${text}</span>
+        </div>
+    `;
+}
+function BuildMenuBar(...items) {
+    // items: [{ label: "Archivo", onclick: "..." }, ...]
+    const btns = items.map(item => 
+        `<button class="${item.disabled ? 'disabled' : ''}" onclick="${item.onclick || ''}">${item.label}</button>`
+    ).join('');
+    return `<div class="explorer_topbar">${btns}</div>`;
+}
+function BuildRadioButton(name, text, value = '', id = '', checked = false) {
+    return `
+        <label class="Row" style="cursor: pointer;">
+            <input type="radio" name="${name}" value="${value}" ${id ? `id="${id}"` : ''} ${checked ? 'checked' : ''}>
+            <span>${text}</span>
+        </label>
+    `;
+}
+function BuildSlider(id = '', min = 0, max = 100, value = 50, oninput = '') {
+    return `<input type="range" ${id ? `id="${id}"` : ''} min="${min}" max="${max}" value="${value}" ${oninput ? `oninput="${oninput}"` : ''}>`;
+}
+function BuildComboBox(id = '', options = [], onchange = '') {
+    const optsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');
+    return `<select ${id ? `id="${id}"` : ''} ${onchange ? `onchange="${onchange}"` : ''}>${optsHtml}</select>`;
+}
+function BuildTextArea(id = '', rows = 4, value = '', placeholder = '') {
+    return `<textarea ${id ? `id="${id}"` : ''} class="TextArea" rows="${rows}" placeholder="${placeholder}" style="width: 100%; resize: none;">${value}</textarea>`;
+}
+function BuildSeparator() {
+    return `<hr class="Separator">`;
+}
+
 function BuildTaskbarButton(pid, title, image){
     // CREATES THE TASKBAR BUTTON ELEMENT AND LOCATES THE POSITION WHERE THE APP BELONGS
     const taskbarbutton = document.createElement("button");
@@ -278,6 +348,8 @@ function BuildTaskbarButton(pid, title, image){
     // ADDS THE BUTTON TO YOUR SCREEN
     taskbarbuttonlocation.insertAdjacentElement('beforeend', taskbarbutton);
 }
+
+
 function LocateCloseWindow(button){
     const windowelement = button.closest('.Window');
 
@@ -295,7 +367,6 @@ function CloseWindow(title, pid){
     lastwindowpid = null
     lastwindowtitle = null
 }
-
 function explorerclickManager(event, title, pid) {
     const TopBars = document.querySelectorAll(`.WTop-Bar[title="${title}"][pid="${pid}"]`);
     const CurrentWindow = document.querySelector(`[title="${title}"][pid="${pid}"]`);
@@ -339,7 +410,6 @@ function explorerclickManager(event, title, pid) {
         }, { once: true });
     }
 }
-
 function explorerminimize(title, pid){
     const CurrentWindow = document.querySelector(`[title="${title}"][pid="${pid}"]`);
 

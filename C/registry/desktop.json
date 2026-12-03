@@ -1,11 +1,15 @@
 {
     "Files": [
         {
-            "type": "dir",
             "name": "Recycle Bin",
+            "type": "dir",
+            "desciption": "Simple as that it's a recycle bin",
             "icon": "./Styles/AppIcons/Recycle Bin with paper.ico",
-            "executable": "RecyclebinExe",
-            "args": "",
+            "DirectAcces":{
+                "executable_type": "application",
+                "executable": "RecyclebinExe",    
+                "execute_on": ""
+            },    
             "pos": [1,1]
         },
         {
@@ -14,10 +18,23 @@
         },
         {
             "name": "aboutme.txt",
+            "type":"dir",
+            "icon": "./Styles/AppIcons/Notepad.ico",
+            "DirectAcces":{
+                "executable":"notepadexe",
+                "execute_on": "aboutme"
+            },
             "pos": [1,3]
         },
         {
             "name" : "Projects.exe",
+            "type": "dir",
+            "desciption": "Where you can find the info of all my projects",
+            "DirectAcces": {
+                "executable_type": "application",
+                "executable": "ProjectsExe",
+                "execute_on": ""
+            },
             "pos": [1,4]
         },
         {

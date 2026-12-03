@@ -32,14 +32,19 @@ async function desktop_shortcuts() {
             shortcut.appendChild(shortcut_p);
 
             // Le añadimos el ejecutable al boton
+            
+            const executable = item.DirectAcces?.executable;
+            const executeon = item.DirectAcces?.execute_on;
+            
+            if(executable){
             shortcut.addEventListener('dblclick', () => {
-                if(typeof window[item.executable] === "function"){
-                    window[item.executable]();
+                if(typeof window[executable] === "function"){
+                    window[executable](executeon);
                 }
-                else if(item.executable){
-                    window.open(item.executable, "_blank");
+                else if(executable){
+                    window.open(executable, "_blank");
                 }
-            })
+            })}
             
 
             // Añadimos el boton

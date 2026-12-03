@@ -13,7 +13,7 @@ let lastwindowpid = '00001';
 
 
 class explorer{
-    constructor(title = "Hello World" ,pid = "00001" ,description = "This is a process without description", width = "450", height = "300", image = "./Styles/windowsicons/windows.png", once = false, maximizable = true, minimizable = true, closable=true, ontop = false, isdialog = false, movable = true, buttonontaskbar = true, resizable = null, content = "Hello World! this is text here!"){
+    constructor(title = "Hello World" ,pid = "00001" ,description = "This is a process without description", width = "450", height = "300", image = "./Styles/devices/windows-logo.ico", once = false, maximizable = true, minimizable = true, closable=true, ontop = false, isdialog = false, movable = true, buttonontaskbar = true, resizable = null, content = "Hello World! this is text here!"){
         this.title = title
         this.pid = pid
         this.description = description
@@ -216,7 +216,7 @@ class submenu{
     }
 }
 class topbar{
-    constructor(title = "Hello World",pid = "00001",image = "./Styles/windowsicons/windows.png",minimizable = true,maximizable = true,closable = true,isdialog = false) {
+    constructor(title = "Hello World",pid = "00001",image = "./Styles/ico/devices/windows-icon.png",minimizable = true,maximizable = true,closable = true,isdialog = false) {
 
     this.title = title;
     this.pid = pid;
@@ -238,20 +238,20 @@ class topbar{
             </div> 
 
             <div>
-            ${this.isdialog ? `<button pid="${this.pid}" title="${this.title}" onclick=""> <img src="./Styles/icons/help.svg" alt="h"> </button>` : ''}
+            ${this.isdialog ? `<button pid="${this.pid}" title="${this.title}" onclick=""> <img src="./Styles/ico/actions/help.svg" alt="h"> </button>` : ''}
             
             ${showminmaxgroup ? `
                 <button pid="${this.pid}" title="${this.title}" onclick="explorerminimize('${this.title}','${this.pid}')" ${!this.minimizable ? 'disabled' : ''}> 
-                    <img src="./Styles/icons/minimize.svg" alt="0"> 
+                    <img src="./Styles/ico/actions/minimize.svg" alt="0"> 
                 </button> 
                 <button pid="${this.pid}" title="${this.title}" onclick="explorermaximize('${this.title}','${this.pid}')" ${!this.maximizable ? 'disabled' : ''}> 
-                    <img src="./Styles/icons/maximize.svg" alt="1"> 
+                    <img src="./Styles/ico/actions/maximize.svg" alt="1"> 
                 </button>        
             ` : ''}
 
             ${this.closable !== undefined ? `
                 <button onclick="CloseWindow('${this.title}','${this.pid}');" ${!this.closable ? 'disabled' : ''}> 
-                    <img src="./Styles/icons/close.svg" alt="r"> 
+                    <img src="./Styles/ico/actions/close.svg" alt="r"> 
                 </button>
             </div>
             ` : ''}
@@ -374,7 +374,7 @@ function explorermaximize(title, pid){
     CurrentWindow.style.left = '0px'
 
     currentButton.setAttribute("onclick", `explorerrestore('${title}','${pid}')`)
-    currentImage.src = './Styles/icons/restore.svg'
+    currentImage.src = './Styles/ico/actions/restore.svg'
 }
 function explorerrestore(title, pid){
     const CurrentWindow = document.querySelector(`[title="${title}"][pid="${pid}"]`);
@@ -387,7 +387,7 @@ function explorerrestore(title, pid){
     CurrentWindow.style.left = oldposx
 
     currentButton.setAttribute("onclick", `explorermaximize('${title}','${pid}')`);
-    currentImage.src = './Styles/icons/maximize.svg'
+    currentImage.src = './Styles/ico/actions/maximize.svg'
 }
 function makeWindowResizable(winElement) {
     // Definimos las 8 direcciones posibles

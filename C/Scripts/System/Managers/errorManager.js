@@ -13,7 +13,7 @@ function syserror(error){
         `
         <div>
             <div class="window_error">
-                <img src="./Styles/AppIcons/fatalerror.ico">    <p>${error}</p>
+                <img src="./Styles/ico/status/error-fatal.ico">    <p>${error}</p>
             </div>
             <div class="window_error_button">
                 <button onclick="LocateCloseWindow(this)"> OK </button>
@@ -27,7 +27,7 @@ function customerror(text,title){
         `
         <div>
             <div class="window_error">
-                <img src="./Styles/AppIcons/fatalerror.ico">    <p>${text}</p>
+                <img src="./Styles/ico/status/error-fatal.ico">    <p>${text}</p>
             </div>
             <div class="window_error_button">
                 <button onclick="LocateCloseWindow(this)"> OK </button>

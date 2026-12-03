@@ -4,7 +4,7 @@ new explorer("Run", undefined,"The run program is to run apps in a fast and easy
     `
     <div class="run">
         <div style="display:flex; ">
-            <img style="height: 38px;" src="./Styles/AppIcons/applicationhourglass.ico">
+            <img style="height: 38px;" src="./Styles/ico/status/executable-hourglass.ico">
             <p>Type the name of a program, folder, or document,and Web95 will try to open it for you.</p>
         </div>
         <div>

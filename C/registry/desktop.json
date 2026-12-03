@@ -4,7 +4,7 @@
             "name": "Recycle Bin",
             "type": "dir",
             "desciption": "Simple as that it's a recycle bin",
-            "icon": "./Styles/AppIcons/Recycle Bin with paper.ico",
+            "icon": "./Styles/ico/places/user-trash-full.ico",
             "DirectAcces":{
                 "executable_type": "application",
                 "executable": "RecyclebinExe",    
@@ -19,7 +19,7 @@
         {
             "name": "aboutme.txt",
             "type":"dir",
-            "icon": "./Styles/AppIcons/Notepad.ico",
+            "icon": "./Styles/ico/mimetypes/file-notepad.ico",
             "DirectAcces":{
                 "executable":"notepadexe",
                 "execute_on": "aboutme"

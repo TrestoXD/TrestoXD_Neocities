@@ -34,7 +34,7 @@ class taskbar{
 
         taskbar.innerHTML = `
             ${ this.startbutton ? `<div id="taskbarstartbutton">
-                <button id="StartButton" class="StartButton" onclick="startmenuexe(this)"><img src="./Styles/icons/System/windowsstartlogo.png"><p>Start</p></button>
+                <button id="StartButton" class="StartButton" onclick="startmenuexe(this)"><img src="./Styles/ico/devices/windows-logo.ico"><p>Start</p></button>
                 <hr>
             </div>` : ''}
 
@@ -66,7 +66,7 @@ if(volume_widget){
     const volumepos = document.getElementById("widgetsarea");
 
     volumediv.innerHTML = `
-        <button id="Volume_Widget" class="button_noborder" onclick="soundmenuexe(this)"> <img src="./Styles/icons/System/sound.png"> </button>
+        <button id="Volume_Widget" class="button_noborder" onclick="soundmenuexe(this)"> <img src="./Styles/ico/status/sound.png"> </button>
     `
     volumepos.innerHTML += volumediv.innerHTML
 }
@@ -95,11 +95,11 @@ if(socialmedia_widget){
     const socialpos = document.getElementById("widgetsarea");
 
     socialdiv.innerHTML = `
-        <button class="button_noborder" onclick="window.open('https://discord.gg/xn3VcQkMWh')"><img src="./Styles/windowsicons/phone.png" alt="discord"></button>
-        <button class="button_noborder" onclick="window.open('https://github.com/TrestoXD')"><img src="./Styles/windowsicons/media-floppy.png" alt="github"></button>
-        <button class="button_noborder" onclick="window.open('https://www.instagram.com/trestoxd/')"><img src="./Styles/windowsicons/applets-screenshooter.png" alt="Instagram"></button>
-        <button class="button_noborder" onclick="window.open('https://www.youtube.com/@Tresto_XD')"><img src="./Styles/windowsicons/mediaplayer.ico" alt="Youtube"></button>
-        <button class="button_noborder" onclick="window.open('https://www.tiktok.com/@tresto_xd?_r=1&_t=ZN-95Py80ekmso')"><img src="./Styles/windowsicons/media-optical-audio.png" alt="Tiktok"></button>
+        <button class="button_noborder" onclick="window.open('https://discord.gg/xn3VcQkMWh')"><img src="./Styles/ico/devices/phone.png" alt="discord"></button>
+        <button class="button_noborder" onclick="window.open('https://github.com/TrestoXD')"><img src="./Styles/ico/devices/media-floppy.png" alt="github"></button>
+        <button class="button_noborder" onclick="window.open('https://www.instagram.com/trestoxd/')"><img src="./Styles/ico/apps/applets-screenshooter.png" alt="Instagram"></button>
+        <button class="button_noborder" onclick="window.open('https://www.youtube.com/@Tresto_XD')"><img src="./Styles/ico/mimetypes/movie-frame.ico" alt="Youtube"></button>
+        <button class="button_noborder" onclick="window.open('https://www.tiktok.com/@tresto_xd?_r=1&_t=ZN-95Py80ekmso')"><img src="./Styles/ico/devices/media-optical-audio.png" alt="Tiktok"></button>
     `
     socialpos.insertAdjacentElement('afterbegin', socialdiv)}catch{}
 }

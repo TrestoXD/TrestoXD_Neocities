@@ -18,7 +18,7 @@ async function desktop_shortcuts() {
             const shortcut_p = document.createElement("p");
             shortcut_p.textContent = item.name;
             if(item.icon == null || item.icon == undefined || item.icon == ""){
-                item.icon = "./Styles/AppIcons/executable.ico";
+                item.icon = "./Styles/ico/mimetypes/executable.ico";
             }
 
             // Le añadimos el icono super chachi pistachi

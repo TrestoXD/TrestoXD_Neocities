@@ -40,6 +40,7 @@ html{
     padding: 0;
 
     scrollbar-width: 24px;
+    scrollbar-width: var(--secbody-color) var(--body-color);
 }
 
 ::-webkit-scrollbar {
@@ -73,7 +74,7 @@ html{
     outline: var(--body-color) 2px;
 }
 ::-webkit-scrollbar-button:single-button:vertical:decrement{
-    background-image: url("./icons/System/button-arrow-up.svg");
+    background-image: url("./ico/actions/button-arrow-up.svg");
     background-size: cover;
     background-color: var(--body-color);
     height: 24px;
@@ -85,7 +86,7 @@ html{
 }
 
 ::-webkit-scrollbar-button:single-button:vertical:increment{
-    background-image: url("./icons/System/button-arrow-down.svg");
+    background-image: url("./ico/actions/button-arrow-down.svg");
     background-size: cover;
     background-color: var(--body-color);
     height: 24px;
@@ -96,7 +97,7 @@ html{
     outline: var(--body-color) 2px;
 }
 ::-webkit-scrollbar-button:single-button:horizontal:decrement{
-    background-image: url("./icons/System/button-arrow-left.svg");
+    background-image: url("./ico/actions/button-arrow-left.svg");
     background-size: cover;
     background-color: var(--body-color);
     width: 24px;
@@ -107,7 +108,7 @@ html{
     outline: var(--body-color) 2px;
 }
 ::-webkit-scrollbar-button:single-button:horizontal:increment{
-    background-image: url("./icons/System/button-arrow-right.svg");
+    background-image: url("./ico/actions/button-arrow-right.svg");
     background-size: cover;
     background-color: var(--body-color);
     width: 24px;
@@ -1239,7 +1240,7 @@ button[disabled] img{
     padding-left: 28px;
     padding-right: 32px;
 
-    background: url(./icons/button-down.svg) 100% / 20% no-repeat;
+    background: url(./ico/actions/button-down.svg) 100% / 20% no-repeat;
     background-color: white;
 }
 .WNavegation br{

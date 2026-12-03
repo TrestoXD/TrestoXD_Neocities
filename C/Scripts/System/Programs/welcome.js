@@ -2,7 +2,7 @@
 
 function NotificationExe(title, content){
     //Variables
-    const icon = './Styles/windowsicons/dialog-information.png'
+    const icon = './Styles/ico/status/dialog-information.png'
     
     const mainDiv = document.createElement("not")
 
@@ -17,7 +17,7 @@ function NotificationExe(title, content){
     <div>
         <img src=${icon}> 
         <h4>${title}</h4>
-        <button onclick="closenotif()" class="button_noborder"> <img src="./Styles/icons/close.svg" alt="r"> </button>
+        <button onclick="closenotif()" class="button_noborder"> <img src="./Styles/ico/actions/close.svg" alt="r"> </button>
     </div>
     <div> 
         <p> ${content} </p>
@@ -57,7 +57,7 @@ function WelcomeExe(){
                 <div style="display:flex; width:438px; align-items: center;"> 
                     <label class="input" style="margin-top:10px">
                         <input type="checkbox">
-                        <img class="Checkmark" src="./Styles/icons/checkmark-disabled.svg"></img>
+                        <img class="Checkmark" src="./Styles/ico/actions/checkmark-disabled.svg"></img>
                     </label>
                     <p style="margin-top:16px">Show this Welcome Screen next time you start Web95</p>
                 </div>

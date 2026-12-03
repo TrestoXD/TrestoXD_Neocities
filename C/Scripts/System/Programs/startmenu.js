@@ -12,14 +12,14 @@ function startmenuexe(button){
                 <h1>WEB<span>95</span></h1>
             </div>
             <div style="display:flex; flex-direction:column; width:100%;">
-                <button class="button_noborder" onmouseenter=""> <img src="./Styles/startmenu/programfolder.ico"> <p>Programs</p> <img class=arrow src=./Styles/icons/System/Arrow.ico> </button>
-                <button class="button_noborder" onmouseenter=""> <img src="./Styles/startmenu/documentsfolder.ico"> <p>Documents</p> <img class=arrow src=./Styles/icons/System/Arrow.ico> </button>
-                <button class="button_noborder" onmouseenter=""> <img src="./Styles/startmenu/settings.ico"> <p>Settings</p> <img class=arrow src=./Styles/icons/System/Arrow.ico> </button>
-                <button class="button_noborder" onmouseenter=""> <img src="./Styles/startmenu/searchsheet.ico"> <p>Search</p> <img class="arrow" src=./Styles/icons/System/Arrow.ico> </button>
-                <button class="button_noborder" onclick="CloseMenu('${title}','${pid}'); WebhelpEXE()"> <img src=./Styles/startmenu/helpbook.ico> <p>Help</p></button>
-                <button class="button_noborder" onclick="CloseMenu('${title}','${pid}'); runexe()"> <img src=./Styles/startmenu/programwait.ico> <p>Run...</p></button>
+                <button class="button_noborder" onmouseenter=""> <img src="./Styles/ico/places/folder-program.ico"> <p>Programs</p> <img class=arrow src=./Styles/ico/actions/Arrow.ico> </button>
+                <button class="button_noborder" onmouseenter=""> <img src="./Styles/ico/places/folder-documents.ico"> <p>Documents</p> <img class=arrow src=./Styles/ico/actions/Arrow.ico> </button>
+                <button class="button_noborder" onmouseenter=""> <img src="./Styles/ico/apps/settings.ico"> <p>Settings</p> <img class=arrow src=./Styles/ico/actions/Arrow.ico> </button>
+                <button class="button_noborder" onmouseenter=""> <img src="./Styles/ico/actions/file-search.ico"> <p>Search</p> <img class="arrow" src=./Styles/ico/actions/Arrow.ico> </button>
+                <button class="button_noborder" onclick="CloseMenu('${title}','${pid}'); WebhelpEXE()"> <img src=./Styles/ico/places/help-book.ico> <p>Help</p></button>
+                <button class="button_noborder" onclick="CloseMenu('${title}','${pid}'); runexe()"> <img src=./Styles/ico/status/executable-hourglass.ico> <p>Run...</p></button>
                 <hr>
-                <button class="button_noborder" onmouseenter="" style=bottom:0;> <img src=./Styles/startmenu/turnoffcomputer.ico> <p class="disabled">ShutDown...</p></button>
+                <button class="button_noborder" onmouseenter="" style=bottom:0;> <img src=./Styles/ico/actions/turnoffcomputer.ico> <p class="disabled">ShutDown...</p></button>
             </div>
         </div>
         `)

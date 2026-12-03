@@ -14,11 +14,11 @@ function FilesExe(owner = "TrestoXD", repo = "TrestoXD_Neocities") {
             <select id="gh-select-${instanceId}" style="margin-right:6px; flex: 1;">
                 <option>/${owner}/${repo}</option>
             </select>
-            <button style="margin-right:10px;"> <img alt="Navegate" src="./Styles/icons/System/Navegate.ico"> </button> 
-            <button> <img alt="Cut" src="./Styles/icons/System/Cut.ico"> </button> 
-            <button> <img alt="Copy" src="./Styles/icons/System/Copy.ico" style="transform: translate(-12px, -10px);"> </button> 
-            <button style="margin-right:10px;"> <img alt="Paste" src="./Styles/icons/System/Paste.ico"> </button> 
-            <button> <img alt="Undo" src="./Styles/icons/System/Undo.ico"> </button>
+            <button style="margin-right:10px;"> <img alt="Navegate" src="./Styles/ico/actions/navegate.ico"> </button> 
+            <button> <img alt="Cut" src="./Styles/ico/actions/cut.ico"> </button> 
+            <button> <img alt="Copy" src="./Styles/ico/actions/copy.ico" style="transform: translate(-12px, -10px);"> </button> 
+            <button style="margin-right:10px;"> <img alt="Paste" src="./Styles/ico/actions/paste.ico"> </button> 
+            <button> <img alt="Undo" src="./Styles/ico/actions/undo.ico"> </button>
         </div>
 
         <div class="explorer_files" id="gh-files-${instanceId}" style="height: calc(100% - 125px); overflow-y: auto;">
@@ -37,7 +37,7 @@ function FilesExe(owner = "TrestoXD", repo = "TrestoXD_Neocities") {
         `Exploring repository ${owner}/${repo}`, 
         "550", 
         "380", 
-        './Styles/windowsicons/windows.png', 
+        './Styles/ico/devices/windows-icon.png', 
         false, 
         true,  
         true,  
@@ -74,14 +74,14 @@ async function loadGitHubRepoWin95(owner, repo, path, containerId, statusId) {
             const parentPath = path.split('/').slice(0, -1).join('/');
             html += `
                 <button ondblclick="loadGitHubRepoWin95('${owner}', '${repo}', '${parentPath}', '${containerId}', '${statusId}')">
-                    <img src="./Styles/AppIcons/Folder.ico"> <p>..</p>
+                    <img src="./Styles/ico/places/folder.ico"> <p>..</p>
                 </button>`;
         }
 
         items.forEach(item => {
             const icon = item.type === 'dir' 
-                ? './Styles/AppIcons/Folder.ico' 
-                : './Styles/appicons/doc_Notepad.ico';
+                ? './Styles/ico/places/folder.ico' 
+                : './Styles/ico/mimetypes/file-notepad.ico';
             
             if (item.type === 'dir') {
                 html += `

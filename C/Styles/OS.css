@@ -7,8 +7,8 @@
 /* 
     V A R I A B L E S 
 */
-:root{
-    --fontsize: 0px ;
+:root {
+    --fontsize: 0px;
 
     --text-color: black;
 
@@ -26,7 +26,7 @@
 /*
     I N I T I A L   C O N F I G
 */
-*{
+* {
     image-rendering: pixelated;
 
     font-family: F95;
@@ -35,7 +35,7 @@
     font-size: calc(16px - var(--fontsize));
 }
 
-html{
+html {
     margin: 0;
     padding: 0;
 
@@ -51,8 +51,8 @@ html{
 
 /* Track */
 ::-webkit-scrollbar-track {
-  background: var(--body-color);
-  padding: 24px;
+    background: var(--body-color);
+    padding: 24px;
 }
 
 /* Handle */
@@ -73,7 +73,8 @@ html{
     border-width: 2px;
     outline: var(--body-color) 2px;
 }
-::-webkit-scrollbar-button:single-button:vertical:decrement{
+
+::-webkit-scrollbar-button:single-button:vertical:decrement {
     background-image: url("./ico/actions/button-arrow-up.svg");
     background-size: cover;
     background-color: var(--body-color);
@@ -85,7 +86,7 @@ html{
     outline: var(--body-color) 2px;
 }
 
-::-webkit-scrollbar-button:single-button:vertical:increment{
+::-webkit-scrollbar-button:single-button:vertical:increment {
     background-image: url("./ico/actions/button-arrow-down.svg");
     background-size: cover;
     background-color: var(--body-color);
@@ -96,7 +97,8 @@ html{
     border-width: 2px;
     outline: var(--body-color) 2px;
 }
-::-webkit-scrollbar-button:single-button:horizontal:decrement{
+
+::-webkit-scrollbar-button:single-button:horizontal:decrement {
     background-image: url("./ico/actions/button-arrow-left.svg");
     background-size: cover;
     background-color: var(--body-color);
@@ -107,7 +109,8 @@ html{
     border-width: 2px;
     outline: var(--body-color) 2px;
 }
-::-webkit-scrollbar-button:single-button:horizontal:increment{
+
+::-webkit-scrollbar-button:single-button:horizontal:increment {
     background-image: url("./ico/actions/button-arrow-right.svg");
     background-size: cover;
     background-color: var(--body-color);
@@ -119,12 +122,13 @@ html{
     outline: var(--body-color) 2px;
 }
 
-::selection{
+::selection {
     background: var(--selection-color);
     color: white;
     text-shadow: none;
 }
-::-moz-selection{
+
+::-moz-selection {
     background: var(--selection-color);
     color: white;
     text-shadow: none;
@@ -137,21 +141,21 @@ html{
 */
 
 /* BAR ANIMATION */
-@keyframes moving{
-    0%{
+@keyframes moving {
+    0% {
         background-position: 0% 0%;
     }
-    
-    50%{
+
+    50% {
         background-position: 50% 50%;
     }
 
-    100%{
+    100% {
         background-position: 100% 100%;
     }
 }
 
-.Startmenu{
+.Startmenu {
     margin: 0;
     padding: 0;
 
@@ -164,7 +168,7 @@ html{
     justify-content: center;
 }
 
-.loading-bar{
+.loading-bar {
     position: absolute;
     display: flex;
     margin-top: auto;
@@ -175,7 +179,7 @@ html{
     width: 100%;
     height: 40px;
 
-    background: linear-gradient(90deg,rgba(6, 139, 191, 1) 0%, rgba(171, 171, 171, 1) 15%, rgba(171, 171, 171, 1) 35%, rgba(6, 139, 191, 1) 50%, rgba(171, 171, 171, 1) 65%, rgba(171, 171, 171, 1) 85%, rgba(6, 139, 191, 1) 100%);
+    background: linear-gradient(90deg, rgba(6, 139, 191, 1) 0%, rgba(171, 171, 171, 1) 15%, rgba(171, 171, 171, 1) 35%, rgba(6, 139, 191, 1) 50%, rgba(171, 171, 171, 1) 65%, rgba(171, 171, 171, 1) 85%, rgba(6, 139, 191, 1) 100%);
     background-size: 200% 200%;
     animation-name: moving;
     animation-duration: 3s;
@@ -208,6 +212,7 @@ html{
     font-family: Marlet;
     src: url(./Fonts/Marlet.ttf);
 }
+
 @font-face {
     font-family: ACE;
     src: url(./Fonts/ace.ttf);
@@ -219,7 +224,7 @@ html{
     B A S I C   C S S   S T Y L E
 */
 
-h1{
+h1 {
     font-family: TimesNew95;
     font-weight: 100;
     font-size: calc(60px - var(--fontsize));
@@ -229,15 +234,16 @@ h1{
     margin: 0px;
 }
 
-body{
+body {
     margin: 0;
     padding: 0;
 
     overflow: hidden;
 }
 
-button, select{
-    
+button,
+select {
+
 
     background-color: var(--body-color);
 
@@ -249,17 +255,18 @@ button, select{
     min-width: 24px;
     min-height: 24px;
 }
-input[type="radio"]{
+
+input[type="radio"] {
     appearance: none;
     -moz-appearance: none;
 
     box-sizing: border-box;
-    
+
     width: calc(16px - var(--fontsize));
     height: calc(16px - var(--fontsize));
     margin: 0px;
     padding: 0;
-    
+
     background-color: white;
 
     border-style: solid;
@@ -269,13 +276,15 @@ input[type="radio"]{
 
     border-radius: 10px;
 }
-input[type="radio"]:checked{
+
+input[type="radio"]:checked {
     outline: white 3px solid;
     outline-offset: -5px;
     background-color: black;
     border-width: 3px;
 }
-input[type="range"]{
+
+input[type="range"] {
     appearance: none;
 
     width: 150px;
@@ -289,11 +298,13 @@ input[type="range"]{
     border-width: 2px;
     border-color: black white white black;
 }
-input[type="range"]::-webkit-slider-thumb{
+
+input[type="range"]::-webkit-slider-thumb {
     appearance: none;
     -webkit-appearance: none;
     width: calc(13px - var(--fontsize));
-    height: calc(24px - var(--fontsize));;
+    height: calc(24px - var(--fontsize));
+    ;
     background: url(./icons/rangehor.ico) no-repeat;
 
     border: none;
@@ -301,10 +312,12 @@ input[type="range"]::-webkit-slider-thumb{
 
     cursor: pointer;
 }
-input[type="range"]::-moz-range-thumb{
+
+input[type="range"]::-moz-range-thumb {
     appearance: none;
     width: calc(13px - var(--fontsize));
-    height: calc(24px - var(--fontsize));;
+    height: calc(24px - var(--fontsize));
+    ;
     background: url(./icons/rangehor.ico) no-repeat;
 
     border: none;
@@ -313,7 +326,8 @@ input[type="range"]::-moz-range-thumb{
 
     cursor: pointer;
 }
-input[type="text"]{
+
+input[type="text"] {
     background-color: white;
 
     border-style: solid;
@@ -325,7 +339,8 @@ input[type="text"]{
     max-height: 15px;
     margin-top: 3px;
 }
-input[type="text"]:focus{
+
+input[type="text"]:focus {
     outline: none;
 }
 
@@ -335,7 +350,7 @@ input[type="text"]:focus{
     D E S K T O P 
 */
 
-.Desktop{
+.Desktop {
     width: 100%;
     height: calc(100vh - 64px);
 
@@ -349,17 +364,17 @@ input[type="text"]:focus{
     color: white;
     -webkit-user-drag: none;
 
-    overflow:hidden;
+    overflow: hidden;
 
     display: flex;
     flex-wrap: wrap;
 }
 
-.Desktop img{
+.Desktop img {
     -webkit-user-drag: none;
 }
 
-.overlay{
+.overlay {
     height: 100%;
     width: 100%;
     padding: 4px;
@@ -373,7 +388,7 @@ input[type="text"]:focus{
     overflow: hidden;
 }
 
-.desktop_button{
+.desktop_button {
     display: block;
 
     width: 90px;
@@ -393,11 +408,12 @@ input[type="text"]:focus{
     box-shadow: none;
 }
 
-.desktop_button:hover p, .desktop_button:hover img{
+.desktop_button:hover p,
+.desktop_button:hover img {
     background: var(--selection-color);
 }
 
-.desktop_button p{
+.desktop_button p {
     text-wrap: wrap;
     word-wrap: break-word;
     padding-left: 2px;
@@ -406,11 +422,11 @@ input[type="text"]:focus{
     margin: 0;
 }
 
-.desktop_button > img{
+.desktop_button>img {
     width: 40px;
 }
 
-.appdecor{
+.appdecor {
     position: absolute;
 
     transform: translate(-40px, 8px);
@@ -421,10 +437,10 @@ input[type="text"]:focus{
 /*
     B U T T O N S
 */
-button{
+button {
     padding: 0px 5px 0px 5px;
     margin: 0px;
-    
+
     background-color: var(--body-color);
     border-style: solid;
     border-width: 2px;
@@ -432,55 +448,61 @@ button{
     box-shadow: -1px -1px var(--terbody-color) inset;
 }
 
-button:active{
+button:active {
     border-style: solid;
     border-width: 2px;
-    border-color: var(--terbody-color); 
+    border-color: var(--terbody-color);
     box-shadow: none;
 }
+
 button:focus {
     outline: 2px dotted black;
     outline-offset: -6px;
     box-shadow: -1px -1px var(--terbody-color) inset, 0px 0px 0px 2px black;
 }
-button[disabled]{
+
+button[disabled] {
     color: var(--secbody-color);
     text-shadow: 1px 1px 0px white;
     pointer-events: none;
 }
-button[disabled] img{
+
+button[disabled] img {
     transform: translate(1px, 1px);
-    filter:invert(1) brightness(0.5) drop-shadow(1px 1px 0px white);
+    filter: invert(1) brightness(0.5) drop-shadow(1px 1px 0px white);
 }
-.button_noborder{
+
+.button_noborder {
     border: none;
     box-shadow: none;
 }
-.button_noborder:focus{
+
+.button_noborder:focus {
     outline: none;
     border: none;
     box-shadow: none;
 }
 
-.button_noborderdisabled{
+.button_noborderdisabled {
     border: none;
     box-shadow: none;
     color: var(--secbody-color);
     text-shadow: 1px 1px 0px white;
 }
-.button_noborderdisabled:focus{
+
+.button_noborderdisabled:focus {
     outline: none;
     border: none;
     box-shadow: none;
 }
 
-.desktop_button:focus{
+.desktop_button:focus {
     outline: none;
     border: none;
     box-shadow: none;
 }
 
-.input{
+.input {
     display: block;
     position: relative;
     cursor: pointer;
@@ -500,7 +522,65 @@ button[disabled] img{
     box-shadow: -1px -1px var(--terbody-color) inset;
 }
 
-.input input[type=checkbox]{
+.input[type=range] {
+    -webkit-appearance: none;
+  appearance: none;
+  width: 220px;
+  height: 28px;
+  background: transparent;
+  margin: 0;
+  cursor: pointer;
+  border: none;
+  box-shadow: none;
+}
+
+.input[type=range]::-webkit-slider-runnable-track {
+    height: 2px;
+  background: #000000;
+  border-radius: 0;
+  border-top: 2px solid var(--terbody-color);
+  border-left: 2px solid var(--terbody-color);
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+}
+
+.input[type=range]::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 10px;
+    height: 20px;
+    background: #c0c0c0;
+    margin-top: -9px;
+    border-top: 2px solid #ffffff;
+    border-left: 2px solid #ffffff;
+    border-right: 2px solid #000000;
+    border-bottom: 2px solid #000000;
+
+    border-radius: 0px;
+}
+.input[type=range]::-moz-range-track {
+  height: 2px;
+  background: var(--terbody-color);
+  border-top: 2px solid #000000;
+  border-left: 2px solid #000000;
+  border-right: 2px solid #ffffff;
+  border-bottom: 2px solid #ffffff;
+
+  border-radius: 0px;
+}
+.input[type=range]::-moz-range-thumb {
+  width: 10px;
+  height: 20px;
+  border-radius: 0;
+  background: #c0c0c0;
+  border-top: 2px solid #ffffff;
+  border-left: 2px solid #ffffff;
+  border-right: 2px solid #000000;
+  border-bottom: 2px solid #000000;
+  border-radius: 0px;
+}
+
+.input input[type=checkbox] {
     position: absolute;
     opacity: 0;
     cursor: pointer;
@@ -508,7 +588,7 @@ button[disabled] img{
     width: 0;
 }
 
-.Checkmark{
+.Checkmark {
     position: absolute;
     margin: 0;
     font-size: calc(16px - var(--fontsize));
@@ -520,7 +600,7 @@ button[disabled] img{
     text-shadow: 1px 1px 0px white;
 }
 
-.input input[type=checkbox]:checked ~ .Checkmark{
+.input input[type=checkbox]:checked~.Checkmark {
     color: black;
     display: block;
     filter: brightness(0);
@@ -530,8 +610,8 @@ button[disabled] img{
     S U B   M E N U
 */
 
-.submenu{
-    position:absolute;
+.submenu {
+    position: absolute;
     z-index: 1;
 
     font-size: calc(16px - var(--fontsize));
@@ -550,18 +630,21 @@ button[disabled] img{
     display: flex;
     flex-direction: column;
 }
-.submenu > div{
+
+.submenu>div {
     display: flex;
     flex-direction: column;
     gap: 0;
 }
-.submenu > div > button{
+
+.submenu>div>button {
     border: none;
     box-shadow: none;
     text-align: start;
     padding-left: 25px;
 }
-.submenu > div > button:hover{
+
+.submenu>div>button:hover {
     background-color: #000080;
     color: white;
     margin-right: 3px;
@@ -571,8 +654,8 @@ button[disabled] img{
 /*
     C O N T E X T   M E N U
 */
-#contextmenu{
-    position:absolute;
+#contextmenu {
+    position: absolute;
     z-index: 999999999999999;
     padding: 2px;
 
@@ -584,7 +667,7 @@ button[disabled] img{
 
     border-style: solid;
     border-width: 2px;
-    border-color: var(--body-color) black black var(--body-color);    
+    border-color: var(--body-color) black black var(--body-color);
     box-shadow: -1px -1px var(--terbody-color) inset, 1px 1px white inset;
 
     width: auto;
@@ -592,12 +675,12 @@ button[disabled] img{
     box-sizing: border-box;
 }
 
-#contextmenu > button{
+#contextmenu>button {
     width: 100%;
 
     border: none;
     box-shadow: none;
-    
+
     padding-top: 4px;
     padding-left: 15px;
     padding-right: 15px;
@@ -614,45 +697,47 @@ button[disabled] img{
     box-sizing: border-box;
 }
 
-#contextmenu > button > img{
+#contextmenu>button>img {
     width: 32px;
 
     image-rendering: pixelated;
     vertical-align: middle;
 }
 
-#contextmenu > button:hover{
+#contextmenu>button:hover {
     color: white;
     background: var(--selection-color);
 
     text-shadow: none;
 }
 
-#contextmenu > button:focus{
+#contextmenu>button:focus {
     outline: none;
 }
 
-#contextmenu > button:hover > img{
+#contextmenu>button:hover>img {
     filter: invert();
 }
 
-#contextmenu > hr {
+#contextmenu>hr {
     border-width: 2px;
     border-color: var(--terbody-color) white white var(--terbody-color);
     border-style: solid;
 }
 
-.disabled{
+.disabled {
     color: var(--secbody-color);
     text-shadow: 1px 1px 0px white;
 }
-.disabled:active{
+
+.disabled:active {
     border-color: white black black white;
     box-shadow: none;
 }
-.disabled > img {
+
+.disabled>img {
     transform: translate(1px, 1px);
-    filter:invert(1) brightness(0.5) drop-shadow(1px 1px 0px white);
+    filter: invert(1) brightness(0.5) drop-shadow(1px 1px 0px white);
 }
 
 
@@ -661,7 +746,7 @@ button[disabled] img{
     T A S K B A R 
 */
 
-#taskbar{
+#taskbar {
     width: 100%;
     position: fixed;
     bottom: 0px;
@@ -681,11 +766,11 @@ button[disabled] img{
     display: flex;
 }
 
-#taskbar div{
+#taskbar div {
     display: flex;
 }
 
-#taskbar hr{
+#taskbar hr {
     padding: 0px;
     margin: 0px 3px 0px 3px;
 
@@ -698,7 +783,7 @@ button[disabled] img{
     border-color: var(--terbody-color) white white var(--terbody-color);
 }
 
-.taskbar-button{
+.taskbar-button {
     display: flex;
 
     justify-content: center;
@@ -715,12 +800,12 @@ button[disabled] img{
     box-shadow: -1px -1px var(--terbody-color) inset;
 }
 
-.taskbar-button:active{
+.taskbar-button:active {
     background-color: var(--secbody-color);
     border-color: black white white black;
 }
 
-.taskbar-button p{
+.taskbar-button p {
     text-align: center;
     vertical-align: middle;
 
@@ -730,7 +815,7 @@ button[disabled] img{
     line-height: 0px;
 }
 
-.taskbar-button img{
+.taskbar-button img {
     width: 24px;
     height: 24px;
 }
@@ -739,7 +824,7 @@ button[disabled] img{
     T A S K B A R  -  S T A R T   B U T T O N
 */
 
-.StartButton{
+.StartButton {
     display: flex;
 
     justify-content: center;
@@ -756,17 +841,17 @@ button[disabled] img{
     box-shadow: -1px -1px var(--terbody-color) inset;
 }
 
-.StartButton:active{
+.StartButton:active {
     background-color: var(--secbody-color);
     border-color: black white white black;
 }
 
-.StartButton img{
+.StartButton img {
     width: 24px;
     height: 24px;
 }
 
-.StartButton p{
+.StartButton p {
     text-align: center;
     vertical-align: middle;
 
@@ -781,7 +866,7 @@ button[disabled] img{
     T A S K B A R  -  S O C I A L
 */
 
-#atachesdarea{
+#atachesdarea {
     display: flex;
     right: 0;
 
@@ -792,20 +877,20 @@ button[disabled] img{
     background-color: transparent;
 }
 
-#atachesdarea button{
+#atachesdarea button {
     background-color: transparent;
     border: transparent;
 }
 
-#atachesdarea button:hover{
+#atachesdarea button:hover {
     background: var(--selection-color);
 }
 
-#atachesdarea button:active img{
+#atachesdarea button:active img {
     filter: invert();
 }
 
-#atachesdarea button img{
+#atachesdarea button img {
     padding: 0;
     margin: 0;
 
@@ -837,13 +922,13 @@ button[disabled] img{
     padding-bottom: 2px;
 }
 
-#widgetsarea button{
+#widgetsarea button {
     background-color: transparent;
     border-style: none;
     height: 24px;
 }
 
-#widgetsarea button img{
+#widgetsarea button img {
     padding: 0px;
     margin: 0px;
 
@@ -851,22 +936,24 @@ button[disabled] img{
     height: 24px;
 }
 
-#widgetsarea p{
+#widgetsarea p {
     margin: 0;
     font-size: calc(16px - var(--fontsize));
     line-height: 0px;
     color: black;
 }
 
-#tasksarea{
+#tasksarea {
     width: 100%;
     display: flex;
 
     flex-direction: row;
 }
-#tasksarea button{
+
+#tasksarea button {
     margin-right: 3px;
 }
+
 /*.Apps button{
     background-image: radial-gradient(var(--body-color) 1px, white 1px);
     background-size: 3px 3px;
@@ -911,7 +998,8 @@ button[disabled] img{
 /* Cuadrícula de archivos del Explorador (Estilo C:\WINDOWS Win95) */
 .explorer_files {
     display: flex;
-    flex-wrap: wrap;          /* Salto de línea automático para los iconos */
+    flex-wrap: wrap;
+    /* Salto de línea automático para los iconos */
     align-content: flex-start;
     gap: 8px;
     padding: 8px;
@@ -969,7 +1057,8 @@ button[disabled] img{
     width: 100%;
     white-space: nowrap;
     overflow: hidden;
-    text-overflow: ellipsis;  /* Puntos suspensivos para nombres largos (...) */
+    text-overflow: ellipsis;
+    /* Puntos suspensivos para nombres largos (...) */
     text-align: center;
 }
 
@@ -977,7 +1066,7 @@ button[disabled] img{
 /* 
     N O T I F I C A T I O N S 
 */
-.Notification{
+.Notification {
     display: flex;
     flex-direction: column;
 
@@ -998,12 +1087,12 @@ button[disabled] img{
     border-radius: 15px;
 }
 
-.Notification button{
+.Notification button {
     position: absolute;
 
     margin: 0;
     padding: 0;
-    
+
     width: 22px;
     height: 24px;
 
@@ -1015,7 +1104,7 @@ button[disabled] img{
     border-color: black white white black;
 }
 
-.Notification button:active{
+.Notification button:active {
     border-style: solid;
     border-width: 2px;
     border-color: white black black white;
@@ -1024,11 +1113,11 @@ button[disabled] img{
     background-size: 4px 4px;
 }
 
-.Notification div{
+.Notification div {
     display: flex;
 }
 
-.Notification img{
+.Notification img {
     width: 24px;
     height: 24px;
 
@@ -1037,7 +1126,7 @@ button[disabled] img{
     padding-bottom: 4px;
 }
 
-.Notification h4{
+.Notification h4 {
     margin: 0;
     padding: 0;
 
@@ -1046,11 +1135,11 @@ button[disabled] img{
     margin-right: 10px;
 }
 
-.Notification p{
+.Notification p {
     margin: 0;
 }
 
-.Notification button img{
+.Notification button img {
     width: 13px;
     height: 30px;
     position: absolute;
@@ -1063,8 +1152,8 @@ button[disabled] img{
     W I N D O W S 
 */
 
-.Window{
-    position:absolute;
+.Window {
+    position: absolute;
     z-index: 1;
 
     font-size: calc(16px - var(--fontsize));
@@ -1090,19 +1179,72 @@ button[disabled] img{
     z-index: 10;
 }
 
-.resize-handle.n { top: -4px; left: 4px; right: 4px; height: 8px; cursor: ns-resize; }
-.resize-handle.s { bottom: -4px; left: 4px; right: 4px; height: 8px; cursor: ns-resize; }
+.resize-handle.n {
+    top: -4px;
+    left: 4px;
+    right: 4px;
+    height: 8px;
+    cursor: ns-resize;
+}
 
-.resize-handle.w { left: -4px; top: 4px; bottom: 4px; width: 8px; cursor: ew-resize; }
-.resize-handle.e { right: -4px; top: 4px; bottom: 4px; width: 8px; cursor: ew-resize; }
+.resize-handle.s {
+    bottom: -4px;
+    left: 4px;
+    right: 4px;
+    height: 8px;
+    cursor: ns-resize;
+}
 
-.resize-handle.nw { top: -4px; left: -4px; width: 8px; height: 8px; cursor: nwse-resize; }
-.resize-handle.ne { top: -4px; right: -4px; width: 8px; height: 8px; cursor: nesw-resize; }
-.resize-handle.sw { bottom: -4px; left: -4px; width: 8px; height: 8px; cursor: nesw-resize; }
-.resize-handle.se { bottom: -4px; right: -4px; width: 8px; height: 8px; cursor: nwse-resize; }
+.resize-handle.w {
+    left: -4px;
+    top: 4px;
+    bottom: 4px;
+    width: 8px;
+    cursor: ew-resize;
+}
 
-.Menu{
-    position:absolute;
+.resize-handle.e {
+    right: -4px;
+    top: 4px;
+    bottom: 4px;
+    width: 8px;
+    cursor: ew-resize;
+}
+
+.resize-handle.nw {
+    top: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    cursor: nwse-resize;
+}
+
+.resize-handle.ne {
+    top: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    cursor: nesw-resize;
+}
+
+.resize-handle.sw {
+    bottom: -4px;
+    left: -4px;
+    width: 8px;
+    height: 8px;
+    cursor: nesw-resize;
+}
+
+.resize-handle.se {
+    bottom: -4px;
+    right: -4px;
+    width: 8px;
+    height: 8px;
+    cursor: nwse-resize;
+}
+
+.Menu {
+    position: absolute;
     z-index: 1;
 
     font-size: calc(16px - var(--fontsize));
@@ -1122,32 +1264,36 @@ button[disabled] img{
     display: flex;
     flex-direction: column;
 }
-.Column{
+
+.Column {
     display: flex;
     flex-direction: column;
 
     gap: 6px;
     padding: 8px;
 }
-.Row{
+
+.Row {
     display: flex;
     flex-direction: row;
 
     align-items: center;
     gap: 6px;
 }
-.WGroupBox{
+
+.WGroupBox {
     border-style: solid;
     border-width: 2px;
     border-color: var(--terbody-color) white white var(--terbody-color);
-    box-shadow: 1px 1px var(--terbody-color) inset, -1px -1px white inset;
     padding: 8px;
     margin: 4px 0;
 }
+
 .WGroupBox legend {
     padding: 0 4px;
     color: var(--text-color);
 }
+
 .WSeparator {
     width: 100%;
     height: 0;
@@ -1156,9 +1302,11 @@ button[disabled] img{
     border-width: 1px;
     border-color: var(--terbody-color) white white var(--terbody-color);
 }
+
 .WLabel {
     white-space: nowrap;
 }
+
 .Window input[type="text"] {
     max-height: none;
     height: 22px;
@@ -1167,7 +1315,7 @@ button[disabled] img{
     font-family: F95;
 }
 
-.WInterior{
+.WInterior {
     padding: 4px;
 
     background-color: white;
@@ -1182,7 +1330,8 @@ button[disabled] img{
 
     box-sizing: border-box;
 }
-.WTerminal{
+
+.WTerminal {
     font-family: CMD;
     padding: 10px;
     gap: 0;
@@ -1203,40 +1352,44 @@ button[disabled] img{
 
     box-sizing: border-box;
 
-    overflow-y:auto;
-    overflow-x:auto;
-    font-weight:lighter;
+    overflow-y: auto;
+    overflow-x: auto;
+    font-weight: lighter;
 
     flex-direction: column;
     font-size: var(--commandprompt-textsize);
 }
-.WTerminal p{
+
+.WTerminal p {
     font-family: CMD;
     color: white;
     line-height: 1;
 
-    word-break:normal;
+    word-break: normal;
     height: auto;
     margin: 0;
-    font-weight:lighter;
+    font-weight: lighter;
     font-size: var(--commandprompt-textsize);
 }
-.WTerminal span{
+
+.WTerminal span {
     font-family: CMD;
     color: white;
     word-spacing: -2px;
     margin: 0;
-    font-weight:lighter;
+    font-weight: lighter;
     margin-left: 10px;
 
     flex: 0 1 auto;
     font-size: var(--commandprompt-textsize);
 }
-.WTerminal section{
+
+.WTerminal section {
     display: flex;
     flex-wrap: wrap;
 }
-.WTerminal input[type="text"]{
+
+.WTerminal input[type="text"] {
     max-height: 20px;
     border: none;
     background-color: transparent;
@@ -1250,28 +1403,33 @@ button[disabled] img{
     margin: 0;
     margin-left: 10px;
     font-family: CMD;
-    font-weight:lighter;
+    font-weight: lighter;
     flex: 1;
     font-size: var(--commandprompt-textsize);
 }
-.WTerminal input[type="text"]:focus{
+
+.WTerminal input[type="text"]:focus {
     outline: none;
 }
-.WTerminal pre{
+
+.WTerminal pre {
     font-family: CMD;
     color: white;
     font-size: var(--commandprompt-textsize);
 }
-.WTerminal a{
+
+.WTerminal a {
     font-size: var(--commandprompt-textsize);
 }
-.WNavegation{
+
+.WNavegation {
     display: flex;
     flex-direction: row;
     margin-top: 2px;
     margin-bottom: 4px;
 }
-.WNavegation select{
+
+.WNavegation select {
     -webkit-appearance: none;
     -moz-appearance: none;
     appearance: none;
@@ -1280,7 +1438,7 @@ button[disabled] img{
     border-width: 2px;
     border-color: black white white black;
     box-shadow: -1px -1px var(--body-color) inset, 1px 1px white inset;
-    
+
 
     padding-left: 28px;
     padding-right: 32px;
@@ -1288,26 +1446,29 @@ button[disabled] img{
     background: url(./ico/actions/button-down.svg) 100% / 20% no-repeat;
     background-color: white;
 }
-.WNavegation br{
+
+.WNavegation br {
     padding: 4px;
 }
-.WNavegation button{
+
+.WNavegation button {
     width: 26px;
     height: 24px;
     margin: 0;
     padding: 0;
 }
 
-#tabpanel p{
+#tabpanel p {
     margin: 0;
 }
-#tabpanel{
+
+#tabpanel {
     display: flex;
     flex-direction: row;
     width: 100%;
 }
 
-.WNavInterior{
+.WNavInterior {
     display: flex;
     flex-direction: column;
     margin: 5px;
@@ -1317,14 +1478,16 @@ button[disabled] img{
 
     box-sizing: border-box;
 }
-.WNavInterior nav{
+
+.WNavInterior nav {
     display: flex;
     flex-direction: row;
     margin: 0;
     margin-top: 5px;
     gap: 0;
 }
-.WNavInterior nav button{
+
+.WNavInterior nav button {
     gap: 0;
     margin: 0;
     padding: 4px;
@@ -1336,15 +1499,18 @@ button[disabled] img{
     box-shadow: none;
     border-color: white black white white;
 }
-.WNavInterior nav button:focus{
+
+.WNavInterior nav button:focus {
     outline: none;
     box-shadow: none;
     border-color: white black var(--body-color) white;
 }
-.WNavInterior nav button::selection{
+
+.WNavInterior nav button::selection {
     border-color: white black var(--body-color) white;
 }
-.WNavInterior section{
+
+.WNavInterior section {
     border-style: solid;
     border-width: 2px;
     border-color: white black black white;
@@ -1352,20 +1518,23 @@ button[disabled] img{
     height: 100%;
     margin-bottom: 8px;
 }
-.WNavInterior div{
+
+.WNavInterior div {
     display: flex;
     flex-direction: row;
     gap: 4px;
 
     justify-content: flex-end;
 }
-.WNavInterior div button{
+
+.WNavInterior div button {
     min-width: 90px;
 }
+
 /*
     W I N D O W  -  T O P   B A R
 */
-.WTop-Bar{
+.WTop-Bar {
     user-select: none;
     display: flex;
     flex-direction: row;
@@ -1384,7 +1553,7 @@ button[disabled] img{
     line-height: 0;
 }
 
-.WTop-Bar > div{
+.WTop-Bar>div {
     display: flex;
     flex-direction: row;
     align-self: center;
@@ -1392,15 +1561,15 @@ button[disabled] img{
     padding-left: 2px;
 }
 
-.WTop-Bar > div > p{
+.WTop-Bar>div>p {
     left: 6px;
     top: 2px;
     text-align: left;
-    font-weight:bolder;
+    font-weight: bolder;
     font-size: calc(16px - var(--fontsize));
 }
 
-.WTop-Bar > div > img{
+.WTop-Bar>div>img {
     transform: translateX(-2px)translateY(4px);
 
     width: 24px;
@@ -1408,7 +1577,8 @@ button[disabled] img{
 
     margin-right: 2px;
 }
-.WTop-Bar > div > button{
+
+.WTop-Bar>div>button {
     height: 14px;
     width: 16px;
 
@@ -1418,7 +1588,7 @@ button[disabled] img{
     border-width: 2px;
     border-color: white black black white;
 
-    
+
     line-height: 0px;
 
     box-shadow: -1px -1px var(--terbody-color) inset;
@@ -1426,31 +1596,35 @@ button[disabled] img{
     margin: 0;
 }
 
-.WTop-Bar > div > button:active{
+.WTop-Bar>div>button:active {
     outline: none;
     border-style: solid;
     border-width: 2px;
     border-color: black white white black;
     box-shadow: 1px 1px var(--terbody-color) inset;
-    
+
     line-height: 0px;
 }
-.WTop-Bar > div > button.disabled:active{
+
+.WTop-Bar>div>button.disabled:active {
     border-color: white black black white;
     box-shadow: none;
 
 }
-.WTop-Bar > div > button:focus{
+
+.WTop-Bar>div>button:focus {
     outline: none;
 }
-.WTop-Bar > div > button:active > img{
+
+.WTop-Bar>div>button:active>img {
     transform: translate(calc(-50% + 1px), calc(-50% + 1px));
 }
-.WTop-Bar > div > button.disabled:active > img {
+
+.WTop-Bar>div>button.disabled:active>img {
     transform: translate(calc(-50%), calc(-50%));
 }
 
-.WTop-Bar > div > button > img{
+.WTop-Bar>div>button>img {
     position: absolute;
     padding: 0px;
     margin: 0px;
@@ -1460,27 +1634,31 @@ button[disabled] img{
     transform: translate(calc(-50%), calc(-55%));
     width: 13px;
 
-    -webkit-user-drag:none;
+    -webkit-user-drag: none;
     pointer-events: none;
 }
 
-.WTop-Bar-detectable{
+.WTop-Bar-detectable {
     display: flex;
 }
-.WTop-Bar > div > button > img[alt="h"]{
+
+.WTop-Bar>div>button>img[alt="h"] {
     transform: translate(-55%, -55%) scale(0.75);
 }
-.WTop-Bar > div > button > img[alt="0"]{
+
+.WTop-Bar>div>button>img[alt="0"] {
     transform: translate(-60%, 20%) scale(0.8);
 }
-.WTop-Bar > div > button:nth-child(3):has(img[alt="r"]){
-    margin-left: 2px
-}
-.WTop-Bar > div > button:nth-child(4):has(img[alt="r"]){
+
+.WTop-Bar>div>button:nth-child(3):has(img[alt="r"]) {
     margin-left: 2px
 }
 
-.WContent{
+.WTop-Bar>div>button:nth-child(4):has(img[alt="r"]) {
+    margin-left: 2px
+}
+
+.WContent {
     margin: 0px;
     padding: 0;
 
@@ -1492,26 +1670,26 @@ button[disabled] img{
     height: calc(100% - 27px);
 }
 
-.WNotes{
+.WNotes {
     display: flex;
     gap: 30px;
     padding: 30px;
 
     border-style: solid;
     border-width: 2px;
-    border-color: var(--terbody-color) white  white var(--terbody-color);
+    border-color: var(--terbody-color) white white var(--terbody-color);
 
     inset: 0;
     background-image: radial-gradient(var(--notes-color) 1px, white 1px);
     background-size: 4px 4px;
 }
 
-.Wsided-left{
+.Wsided-left {
     display: flex;
 
 }
 
-.Wbottom-expand{
+.Wbottom-expand {
     font-family: Marlet;
     font-size: calc(16px - var(--fontsize));
 
@@ -1530,18 +1708,20 @@ button[disabled] img{
 /* 
     M A I N   M E N U
 */
-.minmenu{
+.minmenu {
     display: flex;
     flex-direction: row;
     box-sizing: border-box;
 
     width: 100%;
     height: 100%;
-} .title{
+}
+
+.title {
     width: 36px;
     height: 100%;
-    background-color:var(--terbody-color); 
-    display:flex;
+    background-color: var(--terbody-color);
+    display: flex;
     flex-direction: column;
     margin: 0;
     padding: 0;
@@ -1549,10 +1729,11 @@ button[disabled] img{
     box-sizing: border-box;
     justify-content: flex-end;
 }
-.minmenu h1{
+
+.minmenu h1 {
     font-family: ACE;
     writing-mode: sideways-lr;
-    text-orientation:mixed;
+    text-orientation: mixed;
 
     font-size: 24px;
     font-weight: 900;
@@ -1567,18 +1748,20 @@ button[disabled] img{
     color: var(--body-color);
     box-sizing: border-box;
 }
-.minmenu span{
-    font-family:ACE;
+
+.minmenu span {
+    font-family: ACE;
     font-size: 24px;
-    color:white;
+    color: white;
     font-weight: 100;
 }
-.minmenu img{
 
-    display: block;    
+.minmenu img {
+
+    display: block;
 }
 
-.minmenu div button{
+.minmenu div button {
     border: none;
     background-color: transparent;
     text-align: start;
@@ -1586,13 +1769,13 @@ button[disabled] img{
     height: 40px;
 
     display: flex;
-        gap: 4px;
-        vertical-align: middle;
+    gap: 4px;
+    vertical-align: middle;
 
     align-items: center;
 }
 
-.minmenu div button img{
+.minmenu div button img {
     display: flex;
 
     position: relative;
@@ -1600,17 +1783,18 @@ button[disabled] img{
     vertical-align: middle;
 }
 
-.minmenu div button:hover{
+.minmenu div button:hover {
     background: var(--selection-color);
     color: white;
     text-shadow: none;
 }
-.minmenu div button:hover p{
+
+.minmenu div button:hover p {
     color: white;
     text-shadow: none;
 }
 
-.minmenu div hr{
+.minmenu div hr {
     border-width: 2px;
     border-color: var(--terbody-color) white white var(--terbody-color);
     border-style: solid;
@@ -1618,12 +1802,12 @@ button[disabled] img{
     width: 95%;
 }
 
-.minmenu div button:hover .arrow{
+.minmenu div button:hover .arrow {
     filter: invert();
 }
 
-#secmenu{
-    position:absolute;
+#secmenu {
+    position: absolute;
     z-index: 999999999999999;
     padding: 2px;
 
@@ -1635,14 +1819,14 @@ button[disabled] img{
 
     border-style: solid;
     border-width: 2px;
-    border-color: white black black white;    
+    border-color: white black black white;
 
     width: auto;
     max-width: 200px;
     width: 200px;
 }
 
-#secmenu button{
+#secmenu button {
     border: none;
     background-color: transparent;
     text-align: start;
@@ -1657,21 +1841,21 @@ button[disabled] img{
     width: 100%;
 }
 
-#secmenu button:hover{
+#secmenu button:hover {
     background: var(--selection-color);
     color: white;
 }
 
-#secmenu button:hover .arrow{
+#secmenu button:hover .arrow {
     filter: invert();
 }
 
-#secmenu button img{
+#secmenu button img {
     max-height: 24px;
 
 }
 
-.arrow{
+.arrow {
     width: 24px;
     position: absolute;
     right: 0;

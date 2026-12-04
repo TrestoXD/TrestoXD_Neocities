@@ -291,9 +291,9 @@ function BuildTextBox(id = '', placeholder = '', value = '', readonly = false) {
 function BuildCheckBox(text, id = '', checked = false, onchange = '') {
     return `
         <div class="Row">
-            <label class="input">
-                <input type="checkbox" ${id ? `id="${id}"` : ''} ${checked ? 'checked' : ''} ${onchange ? `onchange="${onchange}"` : ''}>
-                <span class="Checkmark">✔</span>
+            <label class="input" style="margin-top:10px">
+                <input type="checkbox">
+                <img class="Checkmark" src="./Styles/ico/actions/checkmark-disabled.svg"></img>
             </label>
             <span>${text}</span>
         </div>
@@ -315,7 +315,7 @@ function BuildRadioButton(name, text, value = '', id = '', checked = false) {
     `;
 }
 function BuildSlider(id = '', min = 0, max = 100, value = 50, oninput = '') {
-    return `<input type="range" ${id ? `id="${id}"` : ''} min="${min}" max="${max}" value="${value}" ${oninput ? `oninput="${oninput}"` : ''}>`;
+    return `<input type="range" class="input"  ${id ? `id="${id}"` : ''} min="${min}" max="${max}" value="${value}" ${oninput ? `oninput="${oninput}"` : ''}>`;
 }
 function BuildComboBox(id = '', options = [], onchange = '') {
     const optsHtml = options.map(opt => `<option value="${opt}">${opt}</option>`).join('');

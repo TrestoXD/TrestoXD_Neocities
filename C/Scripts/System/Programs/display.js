@@ -13,7 +13,7 @@ function displayexe() {
     // 1. Vista previa interactiva idéntica a Windows 95
     // 1. Vista previa con barras activas en color y "Window Text" visible
     const previewHTML = `
-        <div class="preview" style="position:relative; height:176px; background: var(--bakground-color, #008080); background-repeat: var(--bg-repeat, repeat); background-size: var(--bg-size-preview, 120px); background-position: center; border-style:solid; border-width:2px; border-color: var(--terbody-color) white white var(--terbody-color); box-shadow: 1px 1px black inset; margin: 8px 8px 4px 8px; overflow:hidden;">
+        <div class="preview" style="position:relative; height:200px; background: var(--bakground-color, #008080); background-repeat: var(--bg-repeat, repeat); background-size: var(--bg-size-preview, 120px); background-position: center; border-style:solid; border-width:2px; border-color: var(--terbody-color) white white var(--terbody-color); box-shadow: 1px 1px black inset; margin: 8px 8px 4px 8px; overflow:hidden;">
             
             <!-- Ventana Inactiva -->
             <div style="position:absolute; top:8px; left:14px; width:310px; height:128px; background-color: var(--body-color); border-style:solid; border-width:2px; border-color: white black black white; box-shadow: -1px -1px var(--terbody-color) inset; padding:2px; box-sizing:border-box;">
@@ -28,37 +28,34 @@ function displayexe() {
             </div>
 
             <!-- Ventana Activa -->
-            <div style="position:absolute; top:30px; left:20px; width:315px; height:122px; background-color: var(--body-color); border-style:solid; border-width:2px; border-color: white black black white; box-shadow: -1px -1px var(--terbody-color) inset; padding:2px; box-sizing:border-box;">
-                <div class="WTop-Bar" style="background: var(--selection-color) !important; color: white !important; height:20px; pointer-events:none; margin-bottom:0;">
-                    <div><p style="margin:0;">Active Window</p></div>
-                    <div>
-                        <button><img src="./Styles/ico/actions/minimize.svg" alt="0"></button>
-                        <button><img src="./Styles/ico/actions/maximize.svg" alt="1"></button>
-                        <button style="margin-left:2px;"><img src="./Styles/ico/actions/close.svg" alt="r"></button>
+            <div style="position:absolute; top:38px; left:20px; width:315px; height:150px; background-color: var(--body-color); border-style:solid; border-width:2px; border-color: white black black white; box-shadow: -1px -1px var(--terbody-color) inset; padding:2px; box-sizing:border-box;">
+                <div class="" style="display: flex; flex-direction: row; color: white !important; height:20px; pointer-events:none; margin-bottom:0; background: var(--selection-color) !important; justify-content: space-between; height: 20px; padding: 2px 4px 2px 4px;">
+                    <div><p style="margin:0px; left: 6px; top: 2px; text-align: left; font-weight: bolder; font-size: calc(16px - var(--fontsize));">Active Window</p></div>
+                    <div style="display: flex; flex-direction: row; align-self: center; flex-wrap: nowrap; padding-left: 2px;">
+                        <button><img style="position: absolute; padding:0; margin: 0; width:13px; transform: translate(-60%, 20%) scale(0.8); " src="./Styles/ico/actions/minimize.svg" alt="0"></button>
+                        <button><img style="position: absolute; padding:0; margin: 0; width:13px; transform: translate(calc(-50%), calc(-55%));"src="./Styles/ico/actions/maximize.svg" alt="1"></button>
+                        <button style="margin-left:2px;"><img style="position: absolute; padding:0; margin: 0; width:13px; transform: translate(calc(-50%), calc(-55%));" src="./Styles/ico/actions/close.svg" alt="r"></button>
                     </div>
                 </div>
                 <div style="display:flex; flex-direction:row; padding:2px 0;">
                     <span style="padding:1px 6px;">Normal</span>
                     <span style="padding:1px 6px; color: var(--secbody-color); text-shadow: 1px 1px 0px white;">Disabled</span>
-                    <span style="padding:1px 6px; background-color: var(--selection-color); color:white;">Selected</span>
+                    <span style="padding:1px 6px; background: var(--selection-color); color:white;">Selected</span>
                 </div>
-                <div class="WInterior" style="height:72px; padding:4px; display:flex; justify-content:space-between; align-items:flex-start;">
+                <div class="WInterior" style="height:95px; padding:4px; display:flex; justify-content:space-between; align-items:flex-start;">
                     <span style="font-weight:bold;">Window Text</span>
-                    <div style="width:16px; height:100%; background:var(--body-color); border-style:solid; border-width:2px; border-color:white black black white; box-shadow: -1px -1px var(--terbody-color) inset; display:flex; flex-direction:column; justify-content:space-between; align-items:center; font-size:9px; line-height:1;">
-                        <span>▲</span><span>▼</span>
-                    </div>
                 </div>
             </div>
 
             <!-- Message Box -->
-            <div style="position:absolute; top:98px; left:30px; width:215px; height:70px; background-color: var(--body-color); border-style:solid; border-width:2px; border-color: white black black white; box-shadow: -1px -1px var(--terbody-color) inset; padding:2px; box-sizing:border-box;">
+            <div style="position:absolute; top:93px; left:27px; width:215px; height:87px; background-color: var(--body-color); border-style:solid; border-width:2px; border-color: white black black white; box-shadow: -1px -1px var(--terbody-color) inset; padding:2px; box-sizing:border-box;">
                 <div class="WTop-Bar" style="background: var(--selection-color) !important; color: white !important; height:20px; pointer-events:none; margin-bottom:0;">
                     <div><p style="margin:0;">Message Box</p></div>
                     <div>
                         <button><img src="./Styles/ico/actions/close.svg" alt="r"></button>
                     </div>
                 </div>
-                <div style="padding:4px 6px;">Message Text</div>
+                <div style="padding:6px 6px;">Message Text</div>
                 <div style="text-align:center;">
                     <button style="min-width:65px; height:22px;">OK</button>
                 </div>
@@ -198,15 +195,15 @@ function displayexe() {
 // --- FUNCIONES DE CAMBIO DE COLOR ---
 function displaybackgroundchange(color) {
     if (color == "clouds") {
-        r.style.setProperty('--bakground-color', "url('./Wallpapers/Colouds.png')");
+        r.style.setProperty('--bakground-color', "url('/C/Styles/Wallpapers/Colouds.png')");
     } else if (color == "bliss") {
-        r.style.setProperty('--bakground-color', "url('./Wallpapers/bliss.png')");
+        r.style.setProperty('--bakground-color', "url('/C/Styles/Wallpapers/bliss.png')");
     } else if (color == "underconstruction") {
-        r.style.setProperty('--bakground-color', "url('./Wallpapers/underconstruction_Wallpaper.png')");
+        r.style.setProperty('--bakground-color', "url('/C/Styles/Wallpapers/underconstruction_Wallpaper.png')");
     } else if (color == "cloudy"){
-        r.style.setProperty('--bakground-color', "url('./Wallpapers/Cloudy_Chance.png')");
+        r.style.setProperty('--bakground-color', "url('/C/Styles/Wallpapers/Cloudy_Chance.png')");
     } else if (color == "setup"){
-        r.style.setProperty('--bakground-color', "url('./Wallpapers/setup_Wallpaper.png')");
+        r.style.setProperty('--bakground-color', "url('/C/Styles/Wallpapers/setup_Wallpaper.png')");
     } else {
         r.style.setProperty('--bakground-color', color);
     }

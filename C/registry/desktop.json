@@ -15,9 +15,10 @@
         {
             "name": "Old Days New Ways",
             "type": "dir",
+            "icon": "./Styles/ico/apps/minecraft.png",
             "DirectAcces":{
-                "executable_type": "application",
-                "executable": "TestEXE",
+                "executable_type": "dir",
+                "executable": "./wiki/OldDays_NewWays/wiki-olddays-newways.html",
                 "execute_on": ""
             },
             "pos": [1,2]
@@ -44,8 +45,25 @@
             "pos": [1,4]
         },
         {
-            "name" : "File Explorer",
+            "name": "DevLogs.exe",
+            "type":"dir",
+            "icon":"./Styles/ico/places/devlog.ico",
+            "DirectAcces": {
+                "executable_type":"application",
+                "executable": "DevlogEXE"
+            },
             "pos": [1,5]
+        },
+        {
+            "name" : "File Explorer",
+            "type": "dir",
+            "icon": "./Styles/ico/places/search-folder.ico",
+            "DirectAcces":{
+                "executable_type": "application",
+                "executable":"FilesExe",
+                "execute_on": "TrestoXD','TrestoXD_Neocities"
+            },
+            "pos": [1,6]
         }
     ]
 }

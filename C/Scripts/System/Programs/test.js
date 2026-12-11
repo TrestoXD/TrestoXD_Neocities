@@ -52,7 +52,7 @@ function TestEXE() {
         "Panel de prueba de controles Windows Forms",
         "440",
         "auto",
-        "./Styles/devices/windows-logo.ico",
+        "./Styles/ico/devices/windows-logo.ico",
         false, true, true, true, false, false, true, true, null,
         ui
     ).BuildWindow();

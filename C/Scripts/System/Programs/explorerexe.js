@@ -175,11 +175,14 @@ class menu{
 class submenu {
     constructor(title = "Submenu", pid = "00002", width = "160", button, content = '') {
         // Cierra cualquier otro submenú abierto antes de abrir uno nuevo
-        document.querySelectorAll('.submenu').forEach(el => el.remove());
-
-        const menu = document.createElement("div");
         const menupos = button.getBoundingClientRect();
         const menulocation = document.getElementById("Desktop");
+
+        const parentSubmenu = button.closest('.submenu');
+        document.querySelectorAll('.submenu').forEach(el => {
+            if (el !== parentSubmenu) el.remove();
+        });
+        const menu = document.createElement("div");
 
         menu.classList.add("submenu", "Menu"); // Hereda estilos base de menú
         menu.setAttribute('pid', pid);
@@ -240,7 +243,7 @@ class topbar{
 }
 
 /// Construye otras coass
-// CONTENDORES Y LAYOUR
+// CONTENDORES Y LAYOUT
 function BuildColumn(...childs){
     return `<section class="Column">${childs.join('')}</section>`;
 }

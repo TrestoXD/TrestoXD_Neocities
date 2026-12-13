@@ -8,8 +8,15 @@ const startMenuItems = [
         label: 'Programs',
         icon: './Styles/ico/places/folder-program.ico',
         submenu: [
-            { label: 'Accessories', icon: './Styles/ico/places/folder-program.ico', action: "console.log('Accessories')" },
-            { label: 'MS-DOS Prompt', icon: './Styles/ico/apps/msdos.ico', action: "console.log('DOS')" }
+            {
+                label: 'Accessories',
+                icon: './Styles/ico/places/folder-program.ico',
+                submenu: [
+                    { label: 'Notepad' },
+                    { label: '' }
+                ]
+            },
+            { label: 'MS-DOS Prompt', icon: './Styles/ico/apps/msdos.ico', action: "cmdexe()" }
         ]
     },
     {
@@ -24,7 +31,7 @@ const startMenuItems = [
         icon: './Styles/ico/apps/settings.ico',
         submenu: [
             { label: 'Control Panel', icon: './Styles/ico/apps/settings.ico', action: "controlpanelexe()" },
-            { label: 'Display Manager', icon: './Styles/ico/apps/settings.ico', action: "displayexe()"}
+            { label: 'Display Manager', icon: './Styles/ico/apps/settings.ico', action: "displayexe()" }
         ]
     },
     {
@@ -40,6 +47,22 @@ const startMenuItems = [
     { label: 'ShutDown...', icon: './Styles/ico/actions/turnoffcomputer.ico', disabled: true }
 ];
 
+function getSubmenuByPath(pathStr) {
+    const indices = pathStr.split('-').map(Number);
+    let current = startMenuItems[indices[0]];
+    for (let i = 1; i < indices.length; i++) {
+        current = current.submenu[indices[i]];
+    }
+    return current.submenu;
+}
+
+function clearSubmenusFromLevel(level) {
+    document.querySelectorAll('.submenu').forEach(el => {
+        const elLevel = parseInt(el.getAttribute('data-level') || '1', 10);
+        if (elLevel >= level) el.remove();
+    });
+}
+
 function startmenuexe(button) {
     if (startMenuOpen) {
         CloseStartMenu();
@@ -51,9 +74,9 @@ function startmenuexe(button) {
         
         const hasSub = Array.isArray(item.submenu);
         const hoverAttr = hasSub 
-            ? `onmouseenter="openStartSubmenu(this, ${index})"` 
-            : `onmouseenter="document.querySelectorAll('.submenu').forEach(el => el.remove())"`;
-        
+            ? `onmouseenter="openStartSubmenu(this, '${index}', 1)"` 
+            : `onmouseenter="clearSubmenusFromLevel(1)"`;
+            
         const clickAttr = (!hasSub && !item.disabled && item.action) 
             ? `onclick="CloseStartMenu(); ${item.action}"` 
             : '';
@@ -78,41 +101,72 @@ function startmenuexe(button) {
         </div>
     `);
 
-    // Ajuste preciso de altura tras renderizar con height: 'auto'
     const renderedMenu = document.querySelector(`.Menu[title="${START_TITLE}"][pid="${START_PID}"]`);
     const btnRect = button.getBoundingClientRect();
     renderedMenu.style.top = (btnRect.top - renderedMenu.offsetHeight) + 'px';
 
     startMenuOpen = true;
-    button.classList.add('active'); // Útil para mantener el botón hundido estilo Win95
+    button.classList.add('active');
 
-    // Cerrar al hacer clic fuera
     setTimeout(() => {
         document.addEventListener('mousedown', handleOutsideStartClick);
     }, 0);
 }
 
-function openStartSubmenu(buttonElement, itemIndex) {
-    const subItems = startMenuItems[itemIndex].submenu;
-    const subHTML = subItems.map(sub => `
-        <button class="button_noborder" 
-                style="width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 8px; white-space: nowrap; padding: 4px 12px 4px 6px; box-sizing: border-box;"
-                onclick="CloseStartMenu(); ${sub.action}">
-            <img src="${sub.icon}" style="max-width: 24px; flex-shrink: 0;">
-            <span>${sub.label}</span>
-        </button>
-    `).join('');
+function openStartSubmenu(buttonElement, pathStr, level) {
+    clearSubmenusFromLevel(level);
 
-    new submenu(`sub_${itemIndex}`, `0001${itemIndex}`, 'max-content', buttonElement, `
+    const subItems = getSubmenuByPath(pathStr);
+    if (!subItems) return;
+
+    const subHTML = subItems.map((sub, idx) => {
+        if (sub.separator) return '<hr>';
+
+        const currentPath = `${pathStr}-${idx}`;
+        const hasSub = Array.isArray(sub.submenu);
+        
+        const hoverAttr = hasSub 
+            ? `onmouseenter="openStartSubmenu(this, '${currentPath}', ${level + 1})"` 
+            : `onmouseenter="clearSubmenusFromLevel(${level + 1})"`;
+            
+        const clickAttr = (!hasSub && !sub.disabled && sub.action) 
+            ? `onclick="CloseStartMenu(); ${sub.action}"` 
+            : '';
+
+        const iconHTML = sub.icon 
+            ? `<img src="${sub.icon}" style="max-width: 24px; flex-shrink: 0;">` 
+            : `<span style="width: 24px; display:inline-block;"></span>`;
+
+        return `
+            <button class="button_noborder" 
+                    style="width: 100%; display: flex; align-items: center; justify-content: flex-start; gap: 8px; white-space: nowrap; padding: 4px 12px 4px 6px; box-sizing: border-box;"
+                    ${hoverAttr} ${clickAttr}>
+                ${iconHTML}
+                <span class="${sub.disabled ? 'disabled' : ''}" style="flex-grow: 1; text-align: left;">${sub.label}</span>
+                ${hasSub ? '<img class="arrow" src="./Styles/ico/actions/Arrow.ico" style="margin-left: auto;">' : ''}
+            </button>
+        `;
+    }).join('');
+
+    const subTitle = `sub_${pathStr}`;
+    const subPid = `0001_${pathStr}`;
+
+    new submenu(subTitle, subPid, 'max-content', buttonElement, `
         <div style="display:flex; flex-direction:column; width:100%;">
             ${subHTML}
         </div>
     `);
+
+    // Etiquetamos el nivel del submenú recién creado para poder cerrarlo selectivamente
+    const createdSub = document.querySelector(`.submenu[title="${subTitle}"][pid="${subPid}"]`);
+    if (createdSub) {
+        createdSub.setAttribute('data-level', level);
+    }
 }
 
 function handleOutsideStartClick(e) {
     const isInsideMenu = e.target.closest('.Menu') || e.target.closest('.submenu');
-    const isStartBtn = e.target.closest('#StartButton'); // Asegúrate de ponerle este ID a tu botón Start
+    const isStartBtn = e.target.closest('#StartButton');
 
     if (!isInsideMenu && !isStartBtn) {
         CloseStartMenu();

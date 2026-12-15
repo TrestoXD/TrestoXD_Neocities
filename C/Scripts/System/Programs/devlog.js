@@ -5,19 +5,16 @@ function DevlogEXE() {
             { label: "Editar", disabled: true },
             { label: "Ayuda", disabled: true }
         ) +
+        BuildRow(
             BuildColumn(
-                BuildLabel("DEVLOG JOURNAL"),
-                BuildRow(
-                    BuildColumn(
-                        BuildGroupBox("Calendar"),
-                        BuildGroupBox("Tree")
-                    ),
-                    BuildColumn(
-                        BuildGroupBox("Journal",
-                            BuildTextArea()
-                        )
-                    )
+                BuildGroupBox("Calendar", BuildCalendar()),
+                BuildGroupBox("Tree")
+            ),
+            BuildColumn(
+                BuildGroupBox("Journal",
+                    BuildTextArea()
                 )
+            )
         );
 
     new explorer(
@@ -30,4 +27,5 @@ function DevlogEXE() {
         false, true, true, true, false, false, true, true, null,
         ui
     ).BuildWindow();
+    review_date();
 }
